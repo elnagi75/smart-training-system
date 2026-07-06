@@ -25,7 +25,7 @@ with col1:
     try:
         st.image("hanaa.jpg", width=150)
     except:
-        st.info("سيتم عرض صورة الباحثة هنا فور رفعها للمخزن")
+        st.info("صورة الباحثة")
 
 with col2:
     st.markdown("<h2 style='text-align: right; color: #1E3A8A;'>المنصة الذكية لتصميم الوحدات التدريبية الفردية للسيدات</h2>", unsafe_allow_html=True)
@@ -86,26 +86,23 @@ if trainee_id:
             st.success(f"تم حفظ بيانات {trainee_id} بنجاح!")
             show_table = True
 
-    # 6. عرض المخرجات (الجدول التدريبي التفاعلي مع الصور المتحركة)
+    # 6. عرض المخرجات (الجدول التدريبي)
     if 'show_table' in locals() and show_table:
         st.markdown("---")
         st.markdown("### 📋 الوحدة التدريبية المقترحة وفق محددات (FITT-VP)")
         
-        # روابط لصور متحركة (أمثلة حية للتجربة)
-        gif_walk = "<img src='https://media.giphy.com/media/3o7Tkm814T9i5Xp8eA/giphy.gif' width='90' style='border-radius: 8px;'>"
-        gif_squat = "<img src='https://media.giphy.com/media/1qfKN8NtJwCIw/giphy.gif' width='90' style='border-radius: 8px;'>"
-        gif_pushup = "<img src='https://media.giphy.com/media/xT8qBvH1pAhtfSx52U/giphy.gif' width='90' style='border-radius: 8px;'>"
-        gif_stretch = "<img src='https://media.giphy.com/media/26uf2RIjYk1oZ0oaA/giphy.gif' width='90' style='border-radius: 8px;'>"
+        # مكان مخصص للصور المحلية مستقبلاً
+        placeholder_text = "🖼️ (سيتم إرفاق التوضيح لاحقاً)"
 
         data = [
-            ["الإحماء", "مشي خفيف في المكان", gif_walk, "2 - 3 (خفيف)", "مستمر", "5 دقائق"],
-            ["الجزء الرئيسي", "الجلوس والقيام (Squat)", gif_squat, "4 - 5 (معتدل)", "2 مجموعة × 10", "4 دقائق"],
-            ["الجزء الرئيسي", "الدفع على الحائط (Push-ups)", gif_pushup, "4 - 5 (معتدل)", "2 مجموعة × 8", "3 دقائق"],
-            ["التهدئة", "إطالة الفخذ الخلفية", gif_stretch, "2 (إطالة)", "ثبات 30 ث/رجل", "دقيقتان"]
+            ["الإحماء", "مشي خفيف في المكان", placeholder_text, "2 - 3 (خفيف)", "مستمر", "5 دقائق"],
+            ["الإحماء", "دوائر الذراعين (أمام وخلف)", placeholder_text, "2 (مريح)", "10 تكرارات/اتجاه", "دقيقتان"],
+            ["الجزء الرئيسي", "الجلوس والقيام (Squat)", placeholder_text, "4 - 5 (معتدل)", "2 مجموعة × 10", "4 دقائق"],
+            ["الجزء الرئيسي", "الدفع على الحائط (Push-ups)", placeholder_text, "4 - 5 (معتدل)", "2 مجموعة × 8", "3 دقائق"],
+            ["التهدئة", "إطالة الفخذ الخلفية", placeholder_text, "2 (إطالة)", "ثبات 30 ث/رجل", "دقيقتان"]
         ]
         df = pd.DataFrame(data, columns=["مرحلة التدريب", "التمرين", "التوضيح الحركي", "الشدة (RPE)", "الحجم (مجموعات × تكرارات)", "الزمن"])
         
-        # كود عرض الجدول بلغة HTML لتشغيل الصور المتحركة بنجاح
         st.markdown(df.to_html(escape=False, index=False), unsafe_allow_html=True)
 
 st.markdown("---")
